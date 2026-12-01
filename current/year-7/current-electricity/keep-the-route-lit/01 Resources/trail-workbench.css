@@ -1,0 +1,239 @@
+/* The trail illustration and its controls fit below the projected task. */
+.trail-workbench {
+  --trail-night: #17253e;
+  --trail-snow: #eef7ff;
+  --trail-gold: #c99846;
+  --trail-green: #0c6353;
+  --trail-red: #a43143;
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(240px, 1fr);
+  gap: clamp(8px, 1.2vw, 17px);
+  width: 100%;
+  min-width: 0;
+  align-items: start;
+  color: var(--trail-night);
+  font-family: var(--sans, system-ui, sans-serif);
+}
+.trail-workbench *, .trail-workbench *::before, .trail-workbench *::after { box-sizing: border-box; }
+.trail-workbench [hidden] { display: none !important; }
+.trail-scene-column, .trail-side { min-width: 0; }
+.trail-stage {
+  position: relative;
+  isolation: isolate;
+  height: clamp(155px, 28vh, 291px);
+  overflow: hidden;
+  border: 1px solid #4b5c79;
+  border-radius: 15px;
+  background: var(--trail-night);
+}
+.trail-canvas { display: block; width: 100%; height: 100%; }
+.trail-stage[data-renderer="three"] .trail-fallback { display: none; }
+.trail-landmarks {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 5px;
+  margin: 7px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.trail-landmarks li {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  min-width: 0;
+  border: 1px solid #c7d3e1;
+  border-radius: 8px;
+  background: #f4f8fe;
+  font-size: clamp(.8rem, 1.13vw, 1.05rem);
+  line-height: 1.20;
+}
+.trail-landmarks b {
+  display: grid;
+  place-items: center;
+  inline-size: 1.55em;
+  block-size: 1.55em;
+  border-radius: 50%;
+  color: #fff;
+  background: #1e4a62;
+}
+.trail-landmarks span { min-width: 0; overflow-wrap: anywhere; font-weight: 680; }
+.trail-landmarks strong { white-space: nowrap; color: #405375; }
+.trail-caption {
+  margin: 6px 0 0;
+  font-size: clamp(.86rem, 1.12vw, 1rem);
+  line-height: 1.2;
+  color: #3d506a;
+}
+.trail-side {
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid #c5d2e0;
+  border-radius: 12px;
+  background: #f8fbff;
+  font-size: clamp(.85rem, 1.13vw, 1rem);
+  line-height: 1.2;
+}
+.trail-workbench fieldset { min-width: 0; margin: 0; padding: 3px 7px 6px; border: 1px solid #bfcddc; border-radius: 7px; }
+.trail-workbench legend { padding: 0 3px; color: #284d65; font-weight: 820; }
+.trail-lamp-field-2 legend { color: #735020; }
+.trail-selects { display: grid; grid-template-columns: minmax(86px, .8fr) minmax(0,1.2fr); gap: 6px; }
+.trail-selects label { display: grid; gap: 2px; min-width: 0; color: #43566f; font-weight: 650; }
+.trail-selects select {
+  width: 100%;
+  min-inline-size: 0;
+  min-height: 31px;
+  padding: 3px 4px;
+  border: 1px solid #9bafc5;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--trail-night);
+  font: inherit;
+  font-weight: 650;
+}
+.trail-budget {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 0;
+  padding: 1px 2px;
+  font-weight: 720;
+  line-height: 1.18;
+}
+.trail-budget output { color: #315470; text-align: end; font-weight: 720; }
+.trail-budget output[data-over="true"] { color: var(--trail-red); }
+.trail-workbench button {
+  min-width: 0;
+  min-height: 32px;
+  white-space: normal;
+  border: 1px solid #8fa6bd;
+  border-radius: 7px;
+  padding: 4px 8px;
+  font: inherit;
+  font-weight: 750;
+  color: var(--trail-night);
+  background: #e6effa;
+  cursor: pointer;
+}
+.trail-workbench button:disabled { opacity: .53; cursor: not-allowed; }
+.trail-workbench .trail-main-control { color: #fff; background: #244965; border-color: #244965; }
+.trail-workbench button:not(:disabled):hover { border-color: #244965; box-shadow: inset 0 0 0 1px #244965; }
+.trail-workbench :is(select,button):focus-visible { outline: 3px solid #97611c; outline-offset: 2px; }
+.trail-reading-panel { border-top: 1px solid #c5d2e0; padding-top: 5px; }
+.trail-readings { border-collapse: collapse; table-layout: fixed; width: 100%; }
+.trail-readings caption { text-align: left; font-weight: 750; margin-bottom: 3px; }
+.trail-readings :is(th,td) { text-align: left; padding: 3px 2px; white-space: normal; }
+.trail-readings thead { color: #445a71; border-bottom: 1px solid #d0dce9; }
+.trail-readings td[data-passes="true"] { color: var(--trail-green); font-weight: 760; }
+.trail-readings td[data-passes="false"] { color: var(--trail-red); font-weight: 760; }
+.trail-reading-verdict { font-size: .82em; }
+.trail-circuit-side { align-self: center; gap: 10px; }
+.trail-faults { display: flex; flex-wrap: wrap; gap: 5px; }
+.trail-faults button[aria-pressed="true"] { background: #244965; color: #fff; border-color: #244965; }
+.trail-circuit-results { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.trail-circuit-results > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px; border: 1px solid #c6d5e4; border-radius: 7px; padding: 6px 7px; }
+.trail-circuit-results strong[data-on="true"] { color: var(--trail-green); }
+.trail-circuit-results strong[data-on="false"] { color: var(--trail-red); }
+/* Illustrated schematic used if WebGL is unavailable. */
+.trail-fallback {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 82% 14%, #304866, transparent 38%), #15243e;
+}
+.trail-fallback-snow {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, #dfeefc 1px, transparent 2px);
+  background-size: 27px 28px;
+  background-position: 2px 5px;
+  opacity: .48;
+}
+.trail-fallback-rail {
+  position: absolute;
+  inset: 61% 7% auto;
+  height: 12%;
+  border: 2px solid #d1ad67;
+  border-radius: 6px;
+  background: repeating-linear-gradient(90deg, #36516e 0 1px, #243751 1px 10%);
+}
+.trail-fallback-marker {
+  position: absolute;
+  inset-inline-start: calc(7% + var(--trail-position) * .86);
+  inset-block-start: 25%;
+  transform: translateX(-50%);
+  color: #f5cf7b;
+  font-size: 2.35rem;
+  line-height: 1;
+}
+.trail-fallback-marker-1 { color: #77d8b4; }
+.trail-fallback-lamp {
+  position: absolute;
+  inset-inline-start: calc(7% + var(--trail-position) * .86);
+  inset-block-start: 40%;
+  height: 26%;
+  width: 5px;
+  transform: translateX(-50%);
+  border-radius: 4px;
+  background: #7a91af;
+}
+.trail-fallback-lamp-2 { inset-block-start: 46%; }
+.trail-fallback-lamp::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 12px;
+  height: 7px;
+  transform: translateX(-50%);
+  border-radius: 4px;
+  background: #8a9cb3;
+}
+.trail-fallback-lamp[data-on="true"]::before { background: #ffe09a; box-shadow: 0 0 9px #ffe09a; }
+.trail-fallback-lamp[data-on="true"]::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: 39px;
+  height: 82%;
+  transform: translateX(-50%);
+  background: linear-gradient(#ffe2a980, #ffe2a900);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.trail-fallback-lamp[data-profile="wide"][data-on="true"]::after { width: 59px; }
+@media (max-width: 740px) {
+  .trail-workbench { grid-template-columns: minmax(0,1fr); }
+  .trail-stage { height: clamp(142px, 26vh, 230px); }
+  .trail-side { font-size: 1rem; }
+  .trail-landmarks li { grid-template-columns: auto minmax(0,1fr); }
+  .trail-landmarks strong { grid-column: 2; }
+  .trail-landmarks b { grid-row: span 2; }
+  .trail-selects select, .trail-workbench button { min-height: 40px; }
+  .trail-workbench button { padding: 6px 9px; }
+}
+.trail-workbench button[data-trail-topology][aria-pressed="true"] { background: #244965; color: #fff; border-color: #244965; }
+.trail-wire-panel { display: grid; gap: 2px; min-width: 0; }
+.trail-layout-label, .trail-wire-hint { margin: 0; font-weight: 680; color: #38566b; }
+.trail-circuit-drawing {
+  display: block;
+  width: 100%;
+  height: clamp(95px, 16vh, 125px);
+  border: 1px solid #dae4ee;
+  border-radius: 7px;
+  background: #fff;
+}
+.trail-circuit-drawing :is(path,circle) {
+  fill: none;
+  stroke: #244965;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5px;
+}
+.trail-circuit-drawing .trail-wire-break { stroke: #a43143; stroke-width: 3px; }
+.trail-circuit-drawing text {
+  font: 700 11px var(--sans,system-ui,sans-serif);
+  text-anchor: middle;
+  fill: #385268;
+}
