@@ -1,0 +1,300 @@
+/* ==========================================================================
+ * North Star Atmosphere — Stage, Transitions & Hotspot Motion Styles
+ * "The Missing North Star" Christmas Eve Detective Escape Room
+ * ========================================================================== */
+
+:root {
+  --ns-brass: #d6a856;
+  --ns-brass-bright: #f2cf83;
+  --ns-fir: #163024;
+  --ns-fir-deep: #0e2018;
+  --ns-crimson: #b33831;
+  --ns-ivory: #fff6dc;
+  --ns-transition-duration: 520ms;
+  --ns-ken-burns-duration: 28s;
+}
+
+/* --------------------------------------------------------------------------
+ * 16:9 Room Stage Container
+ * -------------------------------------------------------------------------- */
+.ns-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: var(--ns-fir);
+  isolation: isolate;
+  user-select: none;
+}
+
+/* Ambient canvas overlay */
+.ns-atmosphere-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* --------------------------------------------------------------------------
+ * Room Backdrop Crossfade + Optional Subtle 1.03x Ken-Burns Drift
+ * -------------------------------------------------------------------------- */
+.ns-room-transition {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  opacity: 1;
+  transform: scale(1) translate3d(0, 0, 0);
+  transform-origin: center center;
+  transition: opacity var(--ns-transition-duration) cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.ns-room-transition.is-entering {
+  opacity: 0;
+}
+
+.ns-room-transition.is-active {
+  opacity: 1;
+}
+
+.ns-room-transition.is-exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Optional subtle 1.03x Ken-Burns ambient drift */
+.ns-room-transition--drift {
+  animation: ns-ken-burns var(--ns-ken-burns-duration) ease-in-out infinite alternate;
+}
+
+@keyframes ns-ken-burns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(-0.4%, -0.3%, 0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Interactive Room Hotspots — Warm Brass Pulsing Radar Ring
+ * -------------------------------------------------------------------------- */
+.ns-hotspot {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  min-width: 44px;
+  min-height: 44px;
+  width: clamp(44px, 3.8vw, 56px);
+  height: clamp(44px, 3.8vw, 56px);
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ns-ivory);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Outer pulsing warm-brass radar ring */
+.ns-hotspot::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 999px;
+  border: 2px solid var(--ns-brass);
+  box-shadow: 0 0 12px rgba(214, 168, 86, 0.55);
+  pointer-events: none;
+  animation: ns-hotspot-radar 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Crisp brass core badge with deep fir contrast rim */
+.ns-hotspot::after {
+  content: "";
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 35%, var(--ns-brass-bright) 0%, var(--ns-brass) 70%);
+  border: 2px solid var(--ns-fir);
+  box-shadow:
+    0 0 0 1.5px rgba(255, 246, 220, 0.75),
+    0 2px 8px rgba(14, 32, 24, 0.65);
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.ns-hotspot:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.ns-hotspot:hover::after {
+  background: radial-gradient(circle at 35% 35%, var(--ns-ivory) 0%, var(--ns-brass-bright) 68%);
+  box-shadow:
+    0 0 0 2px var(--ns-ivory),
+    0 0 16px rgba(214, 168, 86, 0.85);
+}
+
+.ns-hotspot:active {
+  transform: translate(-50%, -50%) scale(0.96);
+}
+
+/* Optional urgent/clue crimson variant */
+.ns-hotspot--alert::before {
+  border-color: var(--ns-crimson);
+  box-shadow: 0 0 12px rgba(179, 56, 49, 0.6);
+}
+
+.ns-hotspot--alert::after {
+  background: radial-gradient(circle at 35% 35%, #e56a62 0%, var(--ns-crimson) 72%);
+}
+
+@keyframes ns-hotspot-radar {
+  0% {
+    transform: scale(0.52);
+    opacity: 0.92;
+  }
+  70% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Inspected Hotspot — Calm Checkmark State
+ * -------------------------------------------------------------------------- */
+.ns-hotspot--inspected::before {
+  animation: none;
+  opacity: 0.32;
+  transform: scale(0.76);
+  border-width: 1.5px;
+  border-color: rgba(214, 168, 86, 0.55);
+  box-shadow: none;
+}
+
+.ns-hotspot--inspected::after {
+  content: "\2713";
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ns-brass-bright);
+  background: var(--ns-fir);
+  border: 2px solid var(--ns-brass);
+  box-shadow: 0 2px 6px rgba(14, 32, 24, 0.55);
+}
+
+.ns-hotspot--inspected:hover::after {
+  color: var(--ns-ivory);
+  background: #1e4232;
+  border-color: var(--ns-brass-bright);
+  box-shadow: 0 0 10px rgba(214, 168, 86, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+ * High-Contrast Keyboard Focus Ring
+ * -------------------------------------------------------------------------- */
+.ns-hotspot:focus {
+  outline: none;
+}
+
+.ns-hotspot:focus-visible {
+  outline: 3px solid var(--ns-ivory);
+  outline-offset: 3px;
+  box-shadow:
+    0 0 0 6px var(--ns-fir-deep),
+    0 0 0 8.5px var(--ns-brass);
+}
+
+/* --------------------------------------------------------------------------
+ * Strict Reduced Motion Support (OS preference + runtime toggle)
+ * -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .ns-room-transition {
+    transition-duration: 0.01ms;
+  }
+
+  .ns-room-transition--drift {
+    animation: none;
+    transform: none;
+  }
+
+  .ns-hotspot {
+    transition: none;
+  }
+
+  .ns-hotspot::before {
+    animation: none;
+    opacity: 0.65;
+    transform: scale(0.86);
+  }
+
+  .ns-hotspot--inspected::before {
+    opacity: 0.3;
+    transform: scale(0.76);
+  }
+
+  .ns-hotspot:hover,
+  .ns-hotspot:active {
+    transform: translate(-50%, -50%);
+  }
+}
+
+.ns-stage[data-reduced-motion="true"] .ns-room-transition,
+.ns-reduced-motion .ns-room-transition {
+  transition-duration: 0.01ms;
+}
+
+.ns-stage[data-reduced-motion="true"] .ns-room-transition--drift,
+.ns-reduced-motion .ns-room-transition--drift {
+  animation: none;
+  transform: none;
+}
+
+.ns-stage[data-reduced-motion="true"] .ns-hotspot,
+.ns-reduced-motion .ns-hotspot {
+  transition: none;
+}
+
+.ns-stage[data-reduced-motion="true"] .ns-hotspot::before,
+.ns-reduced-motion .ns-hotspot::before {
+  animation: none;
+  opacity: 0.65;
+  transform: scale(0.86);
+}
+
+.ns-stage[data-reduced-motion="true"] .ns-hotspot--inspected::before,
+.ns-reduced-motion .ns-hotspot--inspected::before {
+  opacity: 0.3;
+  transform: scale(0.76);
+}
+
+.ns-stage[data-reduced-motion="true"] .ns-hotspot:hover,
+.ns-stage[data-reduced-motion="true"] .ns-hotspot:active,
+.ns-reduced-motion .ns-hotspot:hover,
+.ns-reduced-motion .ns-hotspot:active {
+  transform: translate(-50%, -50%);
+}
